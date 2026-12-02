@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Optimizer"
+  short_description: "実行経験と比較評価からスキルを改善する"
+  default_prompt: "対象スキルの実行経験から改善候補を作成し、固定した課題で修正前後を評価してください。"
