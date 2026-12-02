@@ -1,43 +1,26 @@
 # Skill Optimizer
 
-ChatGPTのスキルを、実行経験・比較評価・採否判断に基づいて改善するためのメタスキルです。七覚支を業務上の学習機構の設計原則として応用しています。
+ChatGPTのスキルを実行経験から改善するメタスキル。内側の対象スキル改善を七覚支、外側の評価機構改善を八正道に対応させる独自の業務モデル。
 
 ## 使い方
 
-ChatGPTのSkillsに、SKILL.md、agents/、scripts/、references/ を含む起動用ZIPを登録し、GitHub連携を利用できる状態にしてください。例えば次のように依頼します。
+Skillsに起動用ZIPを登録し、GitHub連携を利用可能にする。起動時に承認済みmainのSHAを固定する。既存の起動用ZIPは、mainへマージ後に最新版を読み込む。候補ZIPは未承認のmainを切り替えるものではない。
 
-> Wakarimiを対象に、Skill Optimizerで改善ループを3回実行して。修正前後の評価結果、変更差分、採否判断を記録して。
+> Wakarimiを対象にSkill Optimizerで改善ループを3回実行し、評価、差分、採否を記録して。
 
-起動時にこのリポジトリのmainのコミットSHAを確定し、その版の実行手順・参照資料・スクリプトを取得します。実行途中に版を切り替えません。GitHubに接続できなければ最新版での実行を保留します。
+- [起動手順](SKILL.md)、[二重改善ループ](references/runtime.md)、[v2評価仕様とコマンド](references/evaluation-v2.md)
+- [Wakarimiの能力・難易度別Train課題集](references/wakarimi-bank.md)
+- v1の再現：[旧実行手順](references/runtime-v1.md)、[旧評価規則](references/evaluation-rules.md)、[旧形式](references/data-format.md)、`scripts/optimizer.py`
 
-起動手順は [SKILL.md](SKILL.md)、実行手順は [runtime.md](references/runtime.md)、評価データの形式と実行コマンドは [data-format.md](references/data-format.md)、評価条件は [evaluation-rules.md](references/evaluation-rules.md) を参照してください。
+## セッション間の継続管理
 
-## テスト
+[管理対象レジストリ](registry.json) と [状態管理手順](references/session-continuity.md) に従う。各対象のチェックポイントを追記し、実行履歴・評価ID・成果物ハッシュ・未解決課題を次のセッションへ引き継ぐ。公開状態は専用ブランチ、機密を含む成果物は許可された制限付き保存先で管理する。`discover`、`resume`、`checkpoint`、`consolidate`、`prioritize`、`rollback` を実装。復元は提案のみで、自動マージや自動適用はしない。
 
-Python標準ライブラリで判定ロジックを検証できます。
+## 検証
 
-```bash
+```sh
 python -m unittest discover -s scripts -p 'test_*.py' -v
+python scripts/meta_regression.py --out meta-report.json
 ```
 
-単体テストはモデルの実際の性能を検証するものではありません。独立したモデル実行と採点ができない場合、結果はパイロットとして扱います。
-
-## 継続的な改善
-
-このリポジトリをSkill Optimizer本体の変更履歴の管理先とします。対象スキルの改善と、評価機構の改善は別の実験として記録します。
-
-各サイクルの終了時にSkill Optimizer自身の不足も検討します。根拠のある変更はPR、未解決課題はIssueに記録し、改善不要なら変更しません。自動マージは行いません。承認・マージした変更は次回の起動時に読み込みます。起動手順やメタデータを変更しない限り、通常の改善のたびにZIPを再登録する必要はありません。
-
-次の開発候補（未実装または追加検証が必要）：
-
-- 評価尺度の飽和を検出し、新しい能力・難易度の課題を追加する。
-- 品質を維持した簡潔化や処理効率の改善を測定する。
-- 実行・編集・採点を独立した環境で行い、最終テストを分離する。
-- 実運用の経験から新しい評価課題を作る。
-- 改善候補をPRで比較し、検証結果を残す。
-
-公開リポジトリに個人情報、秘密、未公開の業務情報、許可のない会話履歴を格納しないでください。
-
-初期版：v0.1（判定ロジックの単体テスト14件。独立したLLM反復評価は未検証）。
-
-更新：GitHub参照型の起動手順と自己改善の記録手順を追加。判定プログラムは変更していません。
+v2は尺度飽和、品質維持型効率改善、能力・難易度被覆、最終試験の保管・解禁・再利用防止、運用イベント台帳、評価機構への改善提案を実装する。旧データ・判定は保持する。合成試験は実際のLLM性能や独立性を保証しない。承認・マージ・自動適用は別。個人情報・秘密・未公開の実行記録を公開リポジトリに保存しない。

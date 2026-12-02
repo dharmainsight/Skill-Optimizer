@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_type": "session_continuity_candidate",
+  "parent_commit": "01249e39304b1182ff6311a7e4c653e4b9555c23",
+  "unit_tests": {
+    "v1": 14,
+    "v2": 35,
+    "session_state": 20,
+    "total": 69,
+    "passed": 69
+  },
+  "legacy_record_retained": "records/2026-12-03-evaluator-v2.json",
+  "verification_scope": "Synthetic/local CLI tests only; no independent LLM runs, persistent restricted storage, remote state branch or production checkpoint established.",
+  "registry_sources": {
+    "wakarimi": "a82fd2eb8ecb986e8668f51ad0075aa740bc79ba",
+    "yomiyasu": "unconfirmed"
+  }
+}
