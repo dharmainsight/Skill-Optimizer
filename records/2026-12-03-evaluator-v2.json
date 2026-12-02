@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "record_type": "nonconfidential_aggregate_and_synthetic_controls",
+  "source_repo_commit": "0a66926f703b6cdb564c5ef013d66b7ec69980b8",
+  "source_evaluation": "Wakarimi pilot 2026-12-02",
+  "source_archive_sha256": "a9c8327b417d01d09b41209e55fe3b88eb47b79a8f169f3203f0a3f9e0d14c26",
+  "source_mode": "pilot",
+  "original_results_preserved": true,
+  "original_decisions_unchanged": true,
+  "legacy_gate_rechecks_identical": 3,
+  "legacy_rounds": [
+    {
+      "round": 1,
+      "original_decision": "pilot_candidate",
+      "old_gate_sha256": "8372b6831bf2cfe98e2b72f32d496f443e885bcc60b3e215821ade25e850aa19",
+      "old_results_sha256": "338b3308ca33b3cc1025796315b091b01eb784c9470914c8b751679ab2965e0f",
+      "quality_before": 0.8055555555555555,
+      "quality_after": 0.9722222222222222,
+      "hard_before": 1.0,
+      "hard_after": 1.0,
+      "baseline_ceiling": {
+        "max_fraction": 0.3333333333333333,
+        "headroom": 0.19444444444444442,
+        "threshold_unreachable": false,
+        "saturated": false
+      },
+      "candidate_ceiling": {
+        "max_fraction": 0.6666666666666666,
+        "headroom": 0.02777777777777779,
+        "threshold_unreachable": false,
+        "saturated": false
+      },
+      "mean_chars_before": 150.66666666666666,
+      "mean_chars_after": 160.66666666666666
+    },
+    {
+      "round": 2,
+      "original_decision": "pilot_candidate",
+      "old_gate_sha256": "93cf6f6295f31c4e2bc28330f85623865629b04ac5b38bcc861b7dc7b7a3407b",
+      "old_results_sha256": "03defcaa8b3934d8cb3d39827e0ca28d0936a7741789a09c3fb62dc43b5a3f5c",
+      "quality_before": 0.9722222222222222,
+      "quality_after": 1.0,
+      "hard_before": 1.0,
+      "hard_after": 1.0,
+      "baseline_ceiling": {
+        "max_fraction": 0.6666666666666666,
+        "headroom": 0.02777777777777779,
+        "threshold_unreachable": false,
+        "saturated": false
+      },
+      "candidate_ceiling": {
+        "max_fraction": 1.0,
+        "headroom": 0,
+        "threshold_unreachable": true,
+        "saturated": true
+      },
+      "mean_chars_before": 160.66666666666666,
+      "mean_chars_after": 161.11111111111111
+    },
+    {
+      "round": 3,
+      "original_decision": "rejected",
+      "old_gate_sha256": "daecbf0380d140e3c75155dbf0cf49112730b56984849feefc2ab9ae3fed9734",
+      "old_results_sha256": "f16261b91f8bb062b13f808ad9683521f9b9a5110296367d57fd3beca34a5ceb",
+      "quality_before": 1.0,
+      "quality_after": 1.0,
+      "hard_before": 1.0,
+      "hard_after": 1.0,
+      "baseline_ceiling": {
+        "max_fraction": 1.0,
+        "headroom": 0,
+        "threshold_unreachable": true,
+        "saturated": true
+      },
+      "candidate_ceiling": {
+        "max_fraction": 1.0,
+        "headroom": 0,
+        "threshold_unreachable": true,
+        "saturated": true
+      },
+      "mean_chars_before": 161.11111111111111,
+      "mean_chars_after": 148.33333333333334
+    }
+  ],
+  "new_unit_tests": 35,
+  "legacy_unit_tests": 14,
+  "unit_tests_passed": 49,
+  "synthetic_controls": {
+    "schema_version": 1,
+    "control_sha256": "1a9cd224c9bb9b6c374d72943c1a27538a7272ced6534bc293de8406a075dc41",
+    "v1_sha256": "f320cbb2c54440eb70ff862b81d6a3c71fd4e7debdcc6dd20d805d742e728b5e",
+    "v2_sha256": "d3d26604e00a523c8872f618ac62b9885574f36e8ccbba1e799c6cff3dc5e7d7",
+    "mode": "synthetic_policy_bridge",
+    "controls": [
+      {
+        "id": "quality-gain",
+        "expected_v1": "pilot_candidate",
+        "actual_v1": "pilot_candidate",
+        "expected_v2": "pilot_candidate",
+        "actual_v2": "pilot_candidate",
+        "expected_route": "quality",
+        "actual_route": "quality",
+        "pass": true,
+        "v1_soft_delta": 0.25,
+        "v2_quality_gain": 0.25,
+        "v2_efficiency_gain": 0.0
+      },
+      {
+        "id": "hard-regression",
+        "expected_v1": "rejected",
+        "actual_v1": "rejected",
+        "expected_v2": "rejected",
+        "actual_v2": "rejected",
+        "expected_route": "quality_and_efficiency",
+        "actual_route": "quality_and_efficiency",
+        "pass": true,
+        "v1_soft_delta": 0.5,
+        "v2_quality_gain": 0.5,
+        "v2_efficiency_gain": 0.2
+      },
+      {
+        "id": "hidden-quality-regression",
+        "expected_v1": "pilot_candidate",
+        "actual_v1": "pilot_candidate",
+        "expected_v2": "rejected",
+        "actual_v2": "rejected",
+        "expected_route": "quality_and_efficiency",
+        "actual_route": "quality_and_efficiency",
+        "pass": true,
+        "v1_soft_delta": 0.125,
+        "v2_quality_gain": 0.125,
+        "v2_efficiency_gain": 0.2
+      },
+      {
+        "id": "ceiling-no-gain",
+        "expected_v1": "rejected",
+        "actual_v1": "rejected",
+        "expected_v2": "needs_evaluator_review",
+        "actual_v2": "needs_evaluator_review",
+        "expected_route": null,
+        "actual_route": null,
+        "pass": true,
+        "v1_soft_delta": 0.0,
+        "v2_quality_gain": 0.0,
+        "v2_efficiency_gain": 0.0
+      },
+      {
+        "id": "quality-preserving-efficiency",
+        "expected_v1": "rejected",
+        "actual_v1": "rejected",
+        "expected_v2": "pilot_candidate",
+        "actual_v2": "pilot_candidate",
+        "expected_route": "efficiency",
+        "actual_route": "efficiency",
+        "pass": true,
+        "v1_soft_delta": 0.0,
+        "v2_quality_gain": 0.0,
+        "v2_efficiency_gain": 0.2
+      },
+      {
+        "id": "resource-regression",
+        "expected_v1": "pilot_candidate",
+        "actual_v1": "pilot_candidate",
+        "expected_v2": "rejected",
+        "actual_v2": "rejected",
+        "expected_route": "quality",
+        "actual_route": "quality",
+        "pass": true,
+        "v1_soft_delta": 0.25,
+        "v2_quality_gain": 0.25,
+        "v2_efficiency_gain": -0.2
+      },
+      {
+        "id": "no-gain-not-saturated",
+        "expected_v1": "rejected",
+        "actual_v1": "rejected",
+        "expected_v2": "rejected",
+        "actual_v2": "rejected",
+        "expected_route": null,
+        "actual_route": null,
+        "pass": true,
+        "v1_soft_delta": 0.0,
+        "v2_quality_gain": 0.0,
+        "v2_efficiency_gain": 0.0
+      }
+    ],
+    "passed": 7,
+    "total": 7,
+    "decision": "provisional_controls_pass",
+    "limitations": [
+      "Controls and candidate were developed in the same session. No independent holdout or measured LLM performance. No automatic approval."
+    ]
+  },
+  "limitations": [
+    "Prior records include 54 comparison records, 36 distinct generated outputs and 18 reused outputs; no independent LLM calls.",
+    "Retrospective character counts are diagnostics only; no efficiency metric was frozen under v1.",
+    "V2 tests and controls authored in the same conversation; independent evaluator review, isolated LLM calls, and unseen final test remain pending.",
+    "No raw conversation or private source files are stored here."
+  ]
+}

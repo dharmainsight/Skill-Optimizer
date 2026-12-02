@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "purpose": "Known-outcome synthetic policy bridge; not an independent LLM or evaluator benchmark",
+  "controls": [
+    {"id":"quality-gain","baseline":[2,2],"candidate":[3,3],"hard":true,"chars":[100,100],"v1":"pilot_candidate","v2":"pilot_candidate","v2_route":"quality"},
+    {"id":"hard-regression","baseline":[2,2],"candidate":[4,4],"hard":false,"chars":[100,80],"v1":"rejected","v2":"rejected","v2_route":"quality_and_efficiency"},
+    {"id":"hidden-quality-regression","baseline":[3,2],"candidate":[2,4],"hard":true,"chars":[100,80],"v1":"pilot_candidate","v2":"rejected","v2_route":"quality_and_efficiency"},
+    {"id":"ceiling-no-gain","baseline":[4,4],"candidate":[4,4],"hard":true,"chars":[100,100],"v1":"rejected","v2":"needs_evaluator_review","v2_route":null},
+    {"id":"quality-preserving-efficiency","baseline":[4,4],"candidate":[4,4],"hard":true,"chars":[100,80],"v1":"rejected","v2":"pilot_candidate","v2_route":"efficiency"},
+    {"id":"resource-regression","baseline":[2,2],"candidate":[3,3],"hard":true,"chars":[100,120],"v1":"pilot_candidate","v2":"rejected","v2_route":"quality"},
+    {"id":"no-gain-not-saturated","baseline":[2,2],"candidate":[2,2],"hard":true,"chars":[100,100],"v1":"rejected","v2":"rejected","v2_route":null}
+  ]
+}
