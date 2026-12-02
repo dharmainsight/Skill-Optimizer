@@ -4,11 +4,13 @@ ChatGPTのスキルを、実行経験・比較評価・採否判断に基づい�
 
 ## 使い方
 
-ChatGPTのSkillsに、SKILL.md、agents/、scripts/、references/ を含むスキルフォルダを登録し、例えば次のように依頼します。
+ChatGPTのSkillsに、SKILL.md、agents/、scripts/、references/ を含む起動用ZIPを登録し、GitHub連携を利用できる状態にしてください。例えば次のように依頼します。
 
 > Wakarimiを対象に、Skill Optimizerで改善ループを3回実行して。修正前後の評価結果、変更差分、採否判断を記録して。
 
-詳しい手順は [SKILL.md](SKILL.md)、評価データの形式と実行コマンドは [data-format.md](references/data-format.md)、評価条件は [evaluation-rules.md](references/evaluation-rules.md) を参照してください。
+起動時にこのリポジトリのmainのコミットSHAを確定し、その版の実行手順・参照資料・スクリプトを取得します。実行途中に版を切り替えません。GitHubに接続できなければ最新版での実行を保留します。
+
+起動手順は [SKILL.md](SKILL.md)、実行手順は [runtime.md](references/runtime.md)、評価データの形式と実行コマンドは [data-format.md](references/data-format.md)、評価条件は [evaluation-rules.md](references/evaluation-rules.md) を参照してください。
 
 ## テスト
 
@@ -24,6 +26,8 @@ python -m unittest discover -s scripts -p 'test_*.py' -v
 
 このリポジトリをSkill Optimizer本体の変更履歴の管理先とします。対象スキルの改善と、評価機構の改善は別の実験として記録します。
 
+各サイクルの終了時にSkill Optimizer自身の不足も検討します。根拠のある変更はPR、未解決課題はIssueに記録し、改善不要なら変更しません。自動マージは行いません。承認・マージした変更は次回の起動時に読み込みます。起動手順やメタデータを変更しない限り、通常の改善のたびにZIPを再登録する必要はありません。
+
 次の開発候補（未実装または追加検証が必要）：
 
 - 評価尺度の飽和を検出し、新しい能力・難易度の課題を追加する。
@@ -35,3 +39,5 @@ python -m unittest discover -s scripts -p 'test_*.py' -v
 公開リポジトリに個人情報、秘密、未公開の業務情報、許可のない会話履歴を格納しないでください。
 
 初期版：v0.1（判定ロジックの単体テスト14件。独立したLLM反復評価は未検証）。
+
+更新：GitHub参照型の起動手順と自己改善の記録手順を追加。判定プログラムは変更していません。
