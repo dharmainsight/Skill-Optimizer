@@ -12,6 +12,10 @@ Skillsに起動用ZIPを登録し、GitHub連携を利用可能にする。起�
 - [Wakarimiの能力・難易度別Train課題集](references/wakarimi-bank.md)
 - v1の再現：[旧実行手順](references/runtime-v1.md)、[旧評価規則](references/evaluation-rules.md)、[旧形式](references/data-format.md)、`scripts/optimizer.py`
 
+## セッション間の継続管理
+
+[管理対象レジストリ](registry.json) と [状態管理手順](references/session-continuity.md) に従う。各対象のチェックポイントを追記し、実行履歴・評価ID・成果物ハッシュ・未解決課題を次のセッションへ引き継ぐ。公開状態は専用ブランチ、機密を含む成果物は許可された制限付き保存先で管理する。`discover`、`resume`、`checkpoint`、`consolidate`、`prioritize`、`rollback` を実装。復元は提案のみで、自動マージや自動適用はしない。
+
 ## 検証
 
 ```sh
