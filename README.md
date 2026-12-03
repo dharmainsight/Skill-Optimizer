@@ -9,6 +9,7 @@ Skillsに起動用ZIPを登録し、GitHub連携を利用可能にする。起�
 > Wakarimiを対象にSkill Optimizerで改善ループを3回実行し、評価、差分、採否を記録して。
 
 - [起動手順](SKILL.md)、[二重改善ループ](references/runtime.md)、[v2評価仕様とコマンド](references/evaluation-v2.md)
+- [実行記録から次の候補を選び、改善手順の新旧を比べる](references/search-policy.md)
 - [Wakarimiの能力・難易度別Train課題集](references/wakarimi-bank.md)
 - v1の再現：[旧実行手順](references/runtime-v1.md)、[旧評価規則](references/evaluation-rules.md)、[旧形式](references/data-format.md)、`scripts/optimizer.py`
 
