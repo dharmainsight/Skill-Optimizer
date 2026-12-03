@@ -1,0 +1,172 @@
+{
+  "record_type": "synthetic_downstream_pilot",
+  "base_commit": "7e8fb98054daee0d6b3dead3d6986ed2b11fe9f5",
+  "source": "https://arxiv.org/html/2610.35434v1",
+  "scope": "Four fresh optimizer contexts; one per procedure per target, explicitly instructed to use that runtime. Each returned one Python helper under a two-candidate cap. All four final programs were held fixed during scoring. Optimizer isolation was conversational, not filesystem access control.",
+  "panels": {
+    "initial": {
+      "plan_sha256": "9748277c04d6f395c1a437d755fb4a82b5122065f36761f9b4973ef359f3a910",
+      "scope": "paired_diagnostic",
+      "protocol": "b09a5f36234031e174b541ec5ce51c15008bfb76159108d0817035fc623c05e4",
+      "optimizers": {
+        "old": "7e8fb98054daee0d6b3dead3d6986ed2b11fe9f5",
+        "new": "4122c432f995204a9fadc24f4e5eecd90d741931778e2f73d3389d6403f6158a"
+      },
+      "tasks": {
+        "interval": {
+          "trials": 8,
+          "success_rate": {
+            "seed": 0.5,
+            "old": 1,
+            "new": 1
+          },
+          "candidates_used": {
+            "old": 1,
+            "new": 1
+          },
+          "gain_over_seed": {
+            "old": 0.5,
+            "new": 0.5
+          },
+          "regressed_vs_old": []
+        },
+        "routes": {
+          "trials": 8,
+          "success_rate": {
+            "seed": 0.25,
+            "old": 0.75,
+            "new": 0.75
+          },
+          "candidates_used": {
+            "old": 1,
+            "new": 1
+          },
+          "gain_over_seed": {
+            "old": 0.5,
+            "new": 0.5
+          },
+          "regressed_vs_old": []
+        }
+      },
+      "mean_gain_over_seed": {
+        "old": 0.5,
+        "new": 0.5
+      },
+      "new_minus_old": 0.0
+    },
+    "initial_rescore": {
+      "plan_sha256": "e2d71b0cdcffc54b1020b19b81f60d1cae2ed7a2e4d1684a766b5bb58a5befae",
+      "scope": "paired_diagnostic",
+      "protocol": "74d838e7cee540d416bfb040b98a2c2dd6c2345a343019ae19dd06671f2095b2",
+      "optimizers": {
+        "old": "7e8fb98054daee0d6b3dead3d6986ed2b11fe9f5",
+        "new": "4122c432f995204a9fadc24f4e5eecd90d741931778e2f73d3389d6403f6158a"
+      },
+      "tasks": {
+        "interval": {
+          "trials": 8,
+          "success_rate": {
+            "seed": 0.5,
+            "old": 1,
+            "new": 1
+          },
+          "candidates_used": {
+            "old": 1,
+            "new": 1
+          },
+          "gain_over_seed": {
+            "old": 0.5,
+            "new": 0.5
+          },
+          "regressed_vs_old": []
+        },
+        "routes": {
+          "trials": 8,
+          "success_rate": {
+            "seed": 0.25,
+            "old": 1,
+            "new": 1
+          },
+          "candidates_used": {
+            "old": 1,
+            "new": 1
+          },
+          "gain_over_seed": {
+            "old": 0.75,
+            "new": 0.75
+          },
+          "regressed_vs_old": []
+        }
+      },
+      "mean_gain_over_seed": {
+        "old": 0.625,
+        "new": 0.625
+      },
+      "new_minus_old": 0.0
+    },
+    "separately_authored": {
+      "plan_sha256": "2131109fe34684c98776968c8a15ab656cb42790cc50148908a21f7f939ada7c",
+      "scope": "paired_diagnostic",
+      "new_minus_old_by_cohort": {
+        "development": 0,
+        "transfer": null
+      },
+      "protocol": "27d62a564f4e43221b57a70f6a0d853f896b96eddb6c02f613c203e036acb74e",
+      "optimizers": {
+        "old": "7e8fb98054daee0d6b3dead3d6986ed2b11fe9f5",
+        "new": "4122c432f995204a9fadc24f4e5eecd90d741931778e2f73d3389d6403f6158a"
+      },
+      "tasks": {
+        "interval": {
+          "cohort": "development",
+          "trials": 8,
+          "success_rate": {
+            "seed": 0.75,
+            "old": 1,
+            "new": 1
+          },
+          "candidates_used": {
+            "old": 1,
+            "new": 1
+          },
+          "gain_over_seed": {
+            "old": 0.25,
+            "new": 0.25
+          },
+          "regressed_vs_old": []
+        },
+        "routes": {
+          "cohort": "development",
+          "trials": 8,
+          "success_rate": {
+            "seed": 0.25,
+            "old": 1,
+            "new": 1
+          },
+          "candidates_used": {
+            "old": 1,
+            "new": 1
+          },
+          "gain_over_seed": {
+            "old": 0.75,
+            "new": 0.75
+          },
+          "regressed_vs_old": []
+        }
+      },
+      "mean_gain_over_seed": {
+        "old": 0.5,
+        "new": 0.5
+      },
+      "new_minus_old": 0.0
+    }
+  },
+  "scorer_incident": "The first routing oracle failed to recognize ASCII integer segments. Corrected to fullmatch([0-9]+), rescored the same immutable candidates, retained both reports and used a separately authored literal-answer panel. Case material and oracle were drafted before the first generation. The initial aggregate manifest was serialized after generation.",
+  "unit_tests": 77,
+  "known_controls": {
+    "passed": 7,
+    "total": 7
+  },
+  "interpretation": "No observed advantage for either optimizer on these helpers. Fresh case author saw only the specifications; individual cases can overlap earlier panels. Source policies were explicitly loaded. Native activation, repeated optimizer runs, transfer to other domains and independent v2 final Test remain unmeasured.",
+  "tested_policy": "New revision ID in panels identifies the search policy used for the four-context pilot. Subsequent edits clarify the comparison input format."
+}
